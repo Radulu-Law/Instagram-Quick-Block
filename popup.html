@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Instagram Quick Block</title>
+  <style>
+    body {
+      width: 340px;
+      margin: 0;
+      padding: 14px;
+      font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #222;
+    }
+    h1 { font-size: 15px; margin: 0 0 8px; }
+    h2 { font-size: 12px; letter-spacing: .5px; margin: 14px 0 4px; }
+    label.toggle { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      height: 90px;
+      padding: 8px;
+      font: 13px/1.4 ui-monospace, Consolas, monospace;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      resize: vertical;
+    }
+    .hint { color: #666; font-size: 12px; margin: 4px 0 0; }
+    .sort { margin-bottom: 4px; }
+    .sort button { padding: 3px 10px; margin-left: 4px; }
+    button {
+      padding: 6px 14px;
+      border: 1px solid #8a8a8a;
+      border-radius: 6px;
+      background: #fff;
+      color: #555;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #555; color: #fff; }
+    .actions { margin-top: 14px; }
+    .actions button + button { margin-left: 6px; }
+    #status { display: block; margin-top: 6px; min-height: 1.4em; color: #16834a; }
+    body.tab { margin: 24px auto; }
+    a { color: #555; }
+    .posts { margin-top: 14px; padding-top: 10px; border-top: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Instagram Quick Block</h1>
+  <label class="toggle">
+    <input type="checkbox" id="enabled"> Hiding is turned on
+  </label>
+
+  <h2>HIDDEN KEYWORDS</h2>
+  <div class="sort">
+    Sort:
+    <button id="sort-keywords-az">A → Z</button>
+    <button id="sort-keywords-za">Z → A</button>
+  </div>
+  <textarea id="keywords" placeholder="*astrology*&#10;*tarot*"></textarea>
+  <div class="hint">
+    One per line (or separated by commas). <b>*</b> means "anything", so <b>*tarot*</b>
+    hides every account with "tarot" in its name. Capital letters don't matter.
+  </div>
+
+  <h2>HIDDEN ACCOUNTS</h2>
+  <div class="sort">
+    Sort:
+    <button id="sort-accounts-az">A → Z</button>
+    <button id="sort-accounts-za">Z → A</button>
+  </div>
+  <textarea id="accounts" placeholder="exact_account_name"></textarea>
+  <div class="hint">
+    Exact account names, one per line. Accounts you hide with the VANISH button are added here.
+  </div>
+
+  <div class="actions">
+    <button id="save">Save</button><button id="export">Export</button><button id="import">Import</button>
+    <input type="file" id="import-file" accept=".txt,text/plain" hidden>
+    <span id="status"></span>
+  </div>
+
+  <div class="hint" id="tab-hint">
+    <a href="#" id="open-tab">Open in a full tab</a> &ndash; use this if the window closes
+    when you choose a file for Import.
+  </div>
+
+  <div class="posts">
+    Single posts you hid: <b id="count">0</b>
+    <button id="restore" style="margin-left:8px">Show them again</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

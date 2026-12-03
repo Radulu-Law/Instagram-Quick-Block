@@ -1,0 +1,26 @@
+.iqb-v2-button {
+  margin-left: 6px;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 0;
+  background: #ececec;
+  color: #555;
+  font: 700 8px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: .2px;
+  cursor: pointer;
+  vertical-align: middle;
+  position: relative;
+  z-index: 2;
+}
+.iqb-v2-button:hover { background: #555; color: #fff; }
+.iqb-v2-button:disabled { opacity: .7; cursor: wait; }
+.iqb-v2-button.iqb-v2-success {
+  color: #16834a;
+  background: #e3f4e8;
+  cursor: default;
+}
+.iqb-v2-extra-button { margin-left: 3px; }
+.iqb-v2-extra-button:disabled { cursor: default; }
+
+/* Posts from accounts or posts you chose to hide */
+.iqb-v2-hidden { display: none !important; }
